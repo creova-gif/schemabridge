@@ -1,0 +1,63 @@
+name: SchemaBridge Contract Gate
+description: >-
+  Lint a YAML data contract, scan for PII columns, and diff it against a
+  baseline — one CI gate with deterministic exit codes.
+author: schemabridge
+branding:
+  icon: git-branch
+  color: blue
+
+inputs:
+  contract:
+    description: Path to the contract file.
+    required: true
+  baseline:
+    description: Optional baseline contract to diff against.
+    required: false
+    default: ""
+  dialect:
+    description: Type system (sql|parquet|json) — used only with init.
+    required: false
+    default: "sql"
+  fail-on-pii:
+    description: Exit 2 when PII columns are detected.
+    required: false
+    default: "false"
+  strict:
+    description: Warnings exit 2.
+    required: false
+    default: "false"
+  require-version-bump:
+    description: Exit 2 when contract version is unchanged vs baseline.
+    required: false
+    default: "false"
+  format:
+    description: Output format (text|json|sarif).
+    required: false
+    default: "text"
+  version:
+    description: schemabridge version or git ref to install.
+    required: false
+    default: "latest"
+
+runs:
+  using: composite
+  steps:
+    - name: Install schemabridge
+      shell: bash
+      run: |
+        if [ "${{ inputs.version }}" = "latest" ]; then
+          pip install schemabridge
+        else
+          pip install "schemabridge==${{ inputs.version }}" || \
+            pip install "git+https://github.com/creova-gif/schemabridge@${{ inputs.version }}"
+        fi
+    - name: Run contract gate
+      shell: bash
+      run: |
+        args=(check "${{ inputs.contract }}" --format "${{ inputs.format }}")
+        [ -n "${{ inputs.baseline }}" ] && args+=(--baseline "${{ inputs.baseline }}")
+        [ "${{ inputs.fail-on-pii }}" = "true" ] && args+=(--fail-on-pii)
+        [ "${{ inputs.strict }}" = "true" ] && args+=(--strict)
+        [ "${{ inputs.require-version-bump }}" = "true" ] && args+=(--require-version-bump)
+        schemabridge "${args[@]}"

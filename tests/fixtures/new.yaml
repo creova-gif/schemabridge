@@ -1,0 +1,44 @@
+name: orders-contract
+version: 1.1.0
+dataset: orders
+owner: data@example.com
+format: sql
+columns:
+  - name: id
+    type: BIGINT
+    nullable: false
+    required: true
+    description: Order ID.
+  - name: email
+    type: VARCHAR(320)
+    nullable: true
+    required: false
+    pii: email
+    description: Buyer email.
+  - name: amount
+    type: DECIMAL(8,2)
+    nullable: true
+    required: true
+    description: Order amount.
+  - name: status
+    type: VARCHAR(20)
+    nullable: false
+    required: true
+    constraints:
+      enum: [pending, paid]
+    description: Order status.
+  - name: ship
+    type: struct
+    nullable: true
+    required: false
+    fields:
+      - name: street
+        type: VARCHAR(100)
+        description: Street.
+      - name: zip
+        type: INT
+        description: ZIP.
+      - name: country
+        type: VARCHAR(2)
+        required: true
+        description: Country code.

@@ -1,0 +1,101 @@
+{
+  "findings": [
+    {
+      "after": "1.1.0",
+      "before": "1.0.0",
+      "kind": "note",
+      "message": "version 1.0.0 -> 1.1.0",
+      "path": "",
+      "reason": "informational; never affects verdict",
+      "severity": "SAFE"
+    },
+    {
+      "after": "DECIMAL(8,2)",
+      "before": "DECIMAL(10,2)",
+      "kind": "type_changed",
+      "message": "type narrowed (DECIMAL(10,2) -> DECIMAL(8,2))",
+      "path": "amount",
+      "reason": "narrowing rejects previously valid values",
+      "severity": "BREAKING"
+    },
+    {
+      "after": "true",
+      "before": "false",
+      "kind": "nullable_changed",
+      "message": "nullable false->true",
+      "path": "amount",
+      "reason": "contract relaxed",
+      "severity": "SAFE"
+    },
+    {
+      "kind": "column_added",
+      "message": "column added",
+      "path": "email",
+      "reason": "nullable column added",
+      "severity": "SAFE"
+    },
+    {
+      "after": "email",
+      "before": "email_addr",
+      "heuristic": "rename-v1",
+      "kind": "rename_candidate",
+      "message": "possible rename email_addr -> email (similarity 0.91)",
+      "path": "email",
+      "reason": "rename heuristic; underlying remove+add findings stand",
+      "severity": "WARNING"
+    },
+    {
+      "kind": "column_removed",
+      "message": "column removed",
+      "path": "email_addr",
+      "reason": "removed column breaks consumers reading it",
+      "severity": "BREAKING"
+    },
+    {
+      "after": "BIGINT",
+      "before": "INT",
+      "kind": "type_changed",
+      "message": "type widened (INT -> BIGINT)",
+      "path": "id",
+      "reason": "compatible widening",
+      "severity": "SAFE"
+    },
+    {
+      "kind": "column_added",
+      "message": "column added (required)",
+      "path": "ship.country",
+      "reason": "required column added",
+      "severity": "BREAKING"
+    },
+    {
+      "after": "INT",
+      "before": "VARCHAR(10)",
+      "kind": "type_changed",
+      "message": "type family changed (VARCHAR(10) -> INT)",
+      "path": "ship.zip",
+      "reason": "type-system family change",
+      "severity": "BREAKING"
+    },
+    {
+      "after": "['pending', 'paid']",
+      "before": "['pending', 'paid', 'shipped']",
+      "kind": "constraint_changed",
+      "message": "constraint enum tightened",
+      "path": "status",
+      "reason": "constraint enum tightened",
+      "severity": "BREAKING"
+    }
+  ],
+  "format": "sql",
+  "new": {
+    "name": "orders-contract",
+    "version": "1.1.0"
+  },
+  "old": {
+    "name": "orders-contract",
+    "version": "1.0.0"
+  },
+  "tool": "schemabridge",
+  "tool_version": "0.1.0",
+  "verdict": "BREAKING"
+}

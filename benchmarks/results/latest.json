@@ -1,0 +1,216 @@
+{
+  "accuracy": 1.0,
+  "benchmark": "diff-verdict-corpus",
+  "cases": [
+    {
+      "category": "trivial",
+      "expected": "SAFE",
+      "got": "SAFE",
+      "id": "identical",
+      "latency_ms": 0.867,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "SAFE",
+      "got": "SAFE",
+      "id": "int-widening",
+      "latency_ms": 1.451,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "SAFE",
+      "got": "SAFE",
+      "id": "varchar-widening",
+      "latency_ms": 0.135,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "SAFE",
+      "got": "SAFE",
+      "id": "decimal-widening",
+      "latency_ms": 0.065,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "SAFE",
+      "got": "SAFE",
+      "id": "timestamp-widening",
+      "latency_ms": 0.092,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "SAFE",
+      "got": "SAFE",
+      "id": "int-to-decimal-fits",
+      "latency_ms": 0.072,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "int-narrowing",
+      "latency_ms": 0.218,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "decimal-narrowing-scale",
+      "latency_ms": 0.297,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "family-change",
+      "latency_ms": 0.069,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "int-to-float-family",
+      "latency_ms": 0.246,
+      "ok": true
+    },
+    {
+      "category": "lattice",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "signed-unsigned",
+      "latency_ms": 0.5,
+      "ok": true
+    },
+    {
+      "category": "structure",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "column-removed",
+      "latency_ms": 0.382,
+      "ok": true
+    },
+    {
+      "category": "structure",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "required-column-added",
+      "latency_ms": 0.108,
+      "ok": true
+    },
+    {
+      "category": "structure",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "nullable-tightened",
+      "latency_ms": 0.28,
+      "ok": true
+    },
+    {
+      "category": "constraints",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "enum-shrink",
+      "latency_ms": 0.163,
+      "ok": true
+    },
+    {
+      "category": "pii",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "pii-flag-removed",
+      "latency_ms": 0.062,
+      "ok": true
+    },
+    {
+      "category": "structure",
+      "expected": "WARNING",
+      "got": "WARNING",
+      "id": "required-relaxed",
+      "latency_ms": 0.041,
+      "ok": true
+    },
+    {
+      "category": "rename",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "rename-candidate",
+      "latency_ms": 0.686,
+      "ok": true
+    },
+    {
+      "category": "pii",
+      "expected": "WARNING",
+      "got": "WARNING",
+      "id": "pii-flag-added",
+      "latency_ms": 0.504,
+      "ok": true
+    },
+    {
+      "category": "structure",
+      "expected": "SAFE",
+      "got": "SAFE",
+      "id": "nullable-column-added",
+      "latency_ms": 0.048,
+      "ok": true
+    },
+    {
+      "category": "nested",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "nested-leaf-narrowing",
+      "latency_ms": 0.906,
+      "ok": true
+    },
+    {
+      "category": "nested",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "nested-parent-shortcircuit",
+      "latency_ms": 0.645,
+      "ok": true
+    },
+    {
+      "category": "nested",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "array-items-change",
+      "latency_ms": 0.159,
+      "ok": true
+    },
+    {
+      "category": "nested",
+      "expected": "BREAKING",
+      "got": "BREAKING",
+      "id": "map-values-change",
+      "latency_ms": 0.112,
+      "ok": true
+    },
+    {
+      "category": "trivial",
+      "expected": "SAFE",
+      "got": "SAFE",
+      "id": "parquet-int64-same",
+      "latency_ms": 0.037,
+      "ok": true
+    }
+  ],
+  "correct": 25,
+  "environment_tier": "synthetic",
+  "failures": [],
+  "latency_ms": {
+    "max": 1.451,
+    "p50": 0.163,
+    "p95": 0.906
+  },
+  "tool": "schemabridge",
+  "total_cases": 25
+}

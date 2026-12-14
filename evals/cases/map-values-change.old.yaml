@@ -1,0 +1,11 @@
+name: eval-contract
+version: 1.0.0
+dataset: eval_ds
+owner: evals@schemabridge.dev
+format: sql
+columns:
+  - name: props
+    type: map
+    values:
+      name: v
+      type: VARCHAR(10)

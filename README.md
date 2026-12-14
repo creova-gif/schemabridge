@@ -1,0 +1,100 @@
+# SchemaBridge
+
+Deterministic data-contract CI gate: lint YAML data contracts, detect
+breaking SQL/Parquet/JSON schema evolutions, and tag PII columns before
+ingestion — locally, in seconds, with machine-readable exit codes.
+
+## Quickstart (<2 min)
+
+```bash
+pip install schemabridge          # or: pip install -e . in this repo
+schemabridge init contract.yaml   # writes a valid skeleton
+schemabridge check contract.yaml  # lint + PII scan in one gate
+```
+
+You'll see lint findings, PII tags, and an exit code your CI can gate on.
+
+## Commands
+
+| Command | What it does | Exit codes |
+|---------|--------------|------------|
+| `schemabridge init [path]` | Write a minimal valid contract (`--dialect sql\|parquet\|json`, `--force` to overwrite) | 0, 3 |
+| `schemabridge lint <file>` | Rule check: unknown types, bad names, container shape, constraint validity, ReDoS-suspect patterns | 0 clean / 1 warnings / 2 errors |
+| `schemabridge pii <file>` | Name/description PII heuristics (`--write` tags columns atomically, `--fail-on-pii` → exit 2) | 0 / 2 |
+| `schemabridge diff <old> <new>` | Classify every change SAFE/WARNING/BREAKING; verdict drives exit | 0 SAFE / 1 WARNING / 2 BREAKING |
+| `schemabridge check <file>` | lint + PII always; diff when `--baseline <old>` is passed — one gate command | 3 > 2 > 1 > 0 |
+
+## Output & exit contract
+
+- Exit codes: `0` clean, `1` warnings, `2` breaking/policy, `3` usage.
+  `check` applies precedence 3 > 2 > 1 > 0.
+- `--format text|json|sarif` (SARIF on `lint|diff|check` only), `--json`
+  aliases `--format json`.
+- Errors print `path:line: rule: message (got X, expected Y); fix: <cmd>`
+  on stderr.
+- Deterministic: sorted findings, no colors (`NO_COLOR`/non-TTY same
+  bytes), no timestamps unless `--timestamps`.
+
+## Useful flags
+
+- `--strict` — warnings exit 2.
+- `--fail-on-pii` — PII findings escalate to exit 2.
+- `--require-version-bump` — unchanged `version:` is a policy failure (exit 2).
+- `--config <path>` / `SCHEMABRIDGE_CONFIG` / `.schemabridge.yaml`
+  discovery — bidirectional lint/PII severity remaps (overridden findings
+  are marked `overridden: true`; **diff severities are never overridable**),
+  extra PII name patterns, `audit.path`.
+- `--audit <path>` — append hash-chained, tamper-evident audit records
+  (mode 0600, opt-in).
+- `pii --write` — the only mutating flag; writes are atomic
+  (tmp + rename; a crash leaves the original intact) and preserve
+  comments/key order.
+
+## Contract schema
+
+```yaml
+name: orders-contract
+version: 1.0.0        # semver
+dataset: orders
+owner: data@example.com
+format: sql           # sql | parquet | json
+columns:
+  - name: id
+    type: INT
+    nullable: false
+    required: true
+    pii: false        # or a category: email|ssn|phone|dob|...
+    description: Primary key.
+    constraints: {enum: [...], min_length: N, max_length: N, pattern: "..."}
+    fields: [...]     # struct children
+    items: {...}      # array element spec
+    values: {...}     # map value spec
+```
+
+Nested changes are reported with `parent.child`, `items[].field`,
+`values[].field` paths — see [docs/path-grammar.md](docs/path-grammar.md).
+
+## What counts as BREAKING
+
+Column removed · type narrowed · `nullable true→false` ·
+`required false→true` · constraint tightened (enum shrink, maxLength down,
+pattern added, minLength up) · type-family change · PII flag removed ·
+required column added. Full table: `docs/plans/2026-12-11-full-build-plan.md` §5.2;
+lattice edge rules: [ADR-001](docs/adr/ADR-001-type-lattice.md).
+
+## Open-core boundary
+
+Apache-2.0 core (`src/schemabridge/`); license-gated `ee/` features load
+only through `src/schemabridge/_ee.py` — absent ee package = clean skip
+on soft hooks, exit 3 on explicit `schemabridge ee` calls. CI proves it:
+`rm -rf ee && pytest` stays green. See
+[ADR-002](docs/adr/ADR-002-open-core-boundary.md).
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+pytest                                   # full suite
+rm -rf ../ee-bak 2>/dev/null; mv ee /tmp/ee && pytest && mv /tmp/ee ee  # ee-absent
+python benchmarks/run_benchmarks.py      # corpus benchmark -> benchmarks/results/latest.json
+```

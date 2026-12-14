@@ -1,0 +1,10 @@
+name: eval-contract
+version: 1.0.0
+dataset: eval_ds
+owner: evals@schemabridge.dev
+format: sql
+columns:
+  - name: e
+    type: VARCHAR(50)
+    description: col e
+    pii: email

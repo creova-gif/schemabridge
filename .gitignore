@@ -1,0 +1,10 @@
+vendor/
+.agents/skills/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.gstack/tmp/

@@ -1,0 +1,13 @@
+name: eval-contract
+version: 1.0.0
+dataset: eval_ds
+owner: evals@schemabridge.dev
+format: sql
+columns:
+  - name: id
+    type: INT
+    description: col id
+    nullable: false
+  - name: amt
+    type: DECIMAL(10,2)
+    description: col amt

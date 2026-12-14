@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schemabridge"
+version = "0.1.0"
+description = "Lint YAML data contracts, detect breaking schema evolutions, tag PII columns — deterministic CI gate"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.0",
+    "ruamel.yaml>=0.18",
+    "typer>=0.12",
+    "rich>=13",
+    "regex>=2024.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+schemabridge = "schemabridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+schemabridge = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]

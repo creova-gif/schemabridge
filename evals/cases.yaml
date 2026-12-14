@@ -1,0 +1,152 @@
+# SchemaBridge eval corpus — deterministic diff-verdict edge cases.
+# environment_tier: synthetic (hand-authored, no customer data)
+- id: identical
+  old: cases/identical.old.yaml
+  new: cases/identical.new.yaml
+  expected_verdict: SAFE
+  category: trivial
+  description: identical contracts
+- id: int-widening
+  old: cases/int-widening.old.yaml
+  new: cases/int-widening.new.yaml
+  expected_verdict: SAFE
+  category: lattice
+  description: int32 -> int64 widening
+- id: varchar-widening
+  old: cases/varchar-widening.old.yaml
+  new: cases/varchar-widening.new.yaml
+  expected_verdict: SAFE
+  category: lattice
+  description: varchar n growth
+- id: decimal-widening
+  old: cases/decimal-widening.old.yaml
+  new: cases/decimal-widening.new.yaml
+  expected_verdict: SAFE
+  category: lattice
+  description: decimal precision growth preserving int digits
+- id: timestamp-widening
+  old: cases/timestamp-widening.old.yaml
+  new: cases/timestamp-widening.new.yaml
+  expected_verdict: SAFE
+  category: lattice
+  description: timestamp precision s -> ns
+- id: int-to-decimal-fits
+  old: cases/int-to-decimal-fits.old.yaml
+  new: cases/int-to-decimal-fits.new.yaml
+  expected_verdict: SAFE
+  category: lattice
+  description: int32 fits decimal(12,0)
+- id: int-narrowing
+  old: cases/int-narrowing.old.yaml
+  new: cases/int-narrowing.new.yaml
+  expected_verdict: BREAKING
+  category: lattice
+  description: int64 -> int32 narrowing
+- id: decimal-narrowing-scale
+  old: cases/decimal-narrowing-scale.old.yaml
+  new: cases/decimal-narrowing-scale.new.yaml
+  expected_verdict: BREAKING
+  category: lattice
+  description: decimal int-side digits shrink
+- id: family-change
+  old: cases/family-change.old.yaml
+  new: cases/family-change.new.yaml
+  expected_verdict: BREAKING
+  category: lattice
+  description: int -> string family change
+- id: int-to-float-family
+  old: cases/int-to-float-family.old.yaml
+  new: cases/int-to-float-family.new.yaml
+  expected_verdict: BREAKING
+  category: lattice
+  description: int -> float is a family change
+- id: signed-unsigned
+  old: cases/signed-unsigned.old.yaml
+  new: cases/signed-unsigned.new.yaml
+  expected_verdict: BREAKING
+  category: lattice
+  description: signed -> unsigned family change
+- id: column-removed
+  old: cases/column-removed.old.yaml
+  new: cases/column-removed.new.yaml
+  expected_verdict: BREAKING
+  category: structure
+  description: column removed
+- id: required-column-added
+  old: cases/required-column-added.old.yaml
+  new: cases/required-column-added.new.yaml
+  expected_verdict: BREAKING
+  category: structure
+  description: required column added
+- id: nullable-tightened
+  old: cases/nullable-tightened.old.yaml
+  new: cases/nullable-tightened.new.yaml
+  expected_verdict: BREAKING
+  category: structure
+  description: nullable true -> false
+- id: enum-shrink
+  old: cases/enum-shrink.old.yaml
+  new: cases/enum-shrink.new.yaml
+  expected_verdict: BREAKING
+  category: constraints
+  description: enum shrink
+- id: pii-flag-removed
+  old: cases/pii-flag-removed.old.yaml
+  new: cases/pii-flag-removed.new.yaml
+  expected_verdict: BREAKING
+  category: pii
+  description: pii flag removed
+- id: required-relaxed
+  old: cases/required-relaxed.old.yaml
+  new: cases/required-relaxed.new.yaml
+  expected_verdict: WARNING
+  category: structure
+  description: required true -> false
+- id: rename-candidate
+  old: cases/rename-candidate.old.yaml
+  new: cases/rename-candidate.new.yaml
+  expected_verdict: BREAKING
+  category: rename
+  description: rename-v1 WARNING fires; remove+add keeps verdict BREAKING
+- id: pii-flag-added
+  old: cases/pii-flag-added.old.yaml
+  new: cases/pii-flag-added.new.yaml
+  expected_verdict: WARNING
+  category: pii
+  description: pii flag added
+- id: nullable-column-added
+  old: cases/nullable-column-added.old.yaml
+  new: cases/nullable-column-added.new.yaml
+  expected_verdict: SAFE
+  category: structure
+  description: nullable column added
+- id: nested-leaf-narrowing
+  old: cases/nested-leaf-narrowing.old.yaml
+  new: cases/nested-leaf-narrowing.new.yaml
+  expected_verdict: BREAKING
+  category: nested
+  description: struct leaf family change
+- id: nested-parent-shortcircuit
+  old: cases/nested-parent-shortcircuit.old.yaml
+  new: cases/nested-parent-shortcircuit.new.yaml
+  expected_verdict: BREAKING
+  category: nested
+  description: parent family change collapses subtree
+- id: array-items-change
+  old: cases/array-items-change.old.yaml
+  new: cases/array-items-change.new.yaml
+  expected_verdict: BREAKING
+  category: nested
+  description: array element type change
+- id: map-values-change
+  old: cases/map-values-change.old.yaml
+  new: cases/map-values-change.new.yaml
+  expected_verdict: BREAKING
+  category: nested
+  description: map value type change
+- id: parquet-int64-same
+  old: cases/parquet-int64-same.old.yaml
+  new: cases/parquet-int64-same.new.yaml
+  expected_verdict: SAFE
+  category: trivial
+  description: parquet identical

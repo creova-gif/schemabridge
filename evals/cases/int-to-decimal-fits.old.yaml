@@ -1,0 +1,9 @@
+name: eval-contract
+version: 1.0.0
+dataset: eval_ds
+owner: evals@schemabridge.dev
+format: sql
+columns:
+  - name: n
+    type: INT
+    description: col n
