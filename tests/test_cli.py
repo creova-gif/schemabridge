@@ -167,6 +167,33 @@ def test_missing_file_exit_3():
     assert "fix:" in (r.stderr + r.output)
 
 
+def test_config_severity_override_e2e(tmp_path):
+    bad = tmp_path / "bad.yaml"
+    bad.write_text("name: x\nversion: 1.0.0\ndataset: d\nowner: o\nformat: sql\ncolumns:\n  - name: a\n    type: WIBBLE\n    description: d\n")
+    cfg = tmp_path / ".schemabridge.yaml"
+    cfg.write_text("severity_overrides:\n  unknown-type: warning\n")
+    r = _r("lint", str(bad), "--config", str(cfg))
+    assert r.exit_code == 1  # error downgraded to warning
+    assert "overridden" in r.output
+
+
+def test_config_pii_escalation_e2e(tmp_path):
+    c = tmp_path / "c.yaml"
+    c.write_text("""name: x
+version: 1.0.0
+dataset: d
+owner: o
+format: sql
+columns:
+  - name: email_address
+    type: VARCHAR(50)
+    description: e
+""")
+    cfg = tmp_path / ".schemabridge.yaml"
+    cfg.write_text("severity_overrides:\n  pii: error\n")
+    assert _r("check", str(c), "--config", str(cfg)).exit_code == 2
+
+
 def test_deterministic_no_color_output():
     a = _r("diff", os.path.join(FIXTURES, "old.yaml"), os.path.join(FIXTURES, "new.yaml"))
     env = dict(os.environ, NO_COLOR="1")

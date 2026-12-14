@@ -150,3 +150,24 @@
   expected_verdict: SAFE
   category: trivial
   description: parquet identical
+- id: rename-threshold-below
+  old: cases/rename-threshold-below.old.yaml
+  new: cases/rename-threshold-below.new.yaml
+  expected_verdict: BREAKING
+  rename_expected: false
+  category: rename
+  description: rename-v1 similarity 0.796 < 0.8 — no rename WARNING
+- id: rename-threshold-at
+  old: cases/rename-threshold-at.old.yaml
+  new: cases/rename-threshold-at.new.yaml
+  expected_verdict: BREAKING
+  rename_expected: true
+  category: rename
+  description: rename-v1 similarity 0.800 == threshold — rename WARNING fires
+- id: rename-threshold-above
+  old: cases/rename-threshold-above.old.yaml
+  new: cases/rename-threshold-above.new.yaml
+  expected_verdict: BREAKING
+  rename_expected: true
+  category: rename
+  description: rename-v1 similarity 0.806 > 0.8 — rename WARNING fires

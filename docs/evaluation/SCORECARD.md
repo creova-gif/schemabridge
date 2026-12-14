@@ -8,9 +8,10 @@ hand-authored corpus, never production proof.
 
 | Metric | Result | Source |
 |--------|--------|--------|
-| Diff-verdict corpus accuracy | **25/25 (100%)** | `benchmarks/results/latest.json` |
+| Diff-verdict corpus accuracy | **28/28 (100%)** | `benchmarks/results/latest.json` |
 | Determinism (sorted, byte-stable output) | pinned by tests | `tests/test_diff.py::test_deterministic_output` |
-| Unit + integration tests | 113 passing | `pytest` |
+| Rename-v1 threshold golden pairs | 0.796 / 0.800 / 0.806 pinned | `evals/cases/rename-threshold-*` |
+| Unit + integration tests | 120 passing | `pytest` |
 | ee-absent suite (`rm -rf ee`) | green | CI `ee-absent` job |
 | Repro | `python benchmarks/run_benchmarks.py` | `benchmarks/` |
 
@@ -44,7 +45,7 @@ Harness: `tests/test_security_stride.py` (22 cases).
 
 - `process_power`: M2 → **M3 eligible** — reproducible corpus at 100%,
   deterministic invariants pinned.
-- `proprietary_resources` (edge-case corpus): seeded — 25 authored
+- `proprietary_resources` (edge-case corpus): seeded — 28 authored
   cases across lattice/structure/nested/pii/rename categories.
 - `brand_trust` (deterministic trust contract): severities
   non-overridable, output byte-stable, audit chain tamper-evident.

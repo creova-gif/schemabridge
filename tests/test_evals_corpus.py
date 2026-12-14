@@ -28,3 +28,8 @@ def test_eval_case_verdict(case):
         f"{case['id']} ({case['description']}): "
         f"expected {case['expected_verdict']}, got {rep.verdict.value}\n"
         + "\n".join(f"  {f.severity} {f.path}: {f.message}" for f in rep.findings))
+    if "rename_expected" in case:
+        has_rename = any(f.kind == "rename_candidate" for f in rep.findings)
+        assert has_rename == case["rename_expected"], (
+            f"{case['id']}: rename_expected={case['rename_expected']} "
+            f"but rename finding {'present' if has_rename else 'absent'}")

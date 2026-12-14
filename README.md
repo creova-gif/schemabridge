@@ -41,9 +41,12 @@ You'll see lint findings, PII tags, and an exit code your CI can gate on.
 - `--fail-on-pii` — PII findings escalate to exit 2.
 - `--require-version-bump` — unchanged `version:` is a policy failure (exit 2).
 - `--config <path>` / `SCHEMABRIDGE_CONFIG` / `.schemabridge.yaml`
-  discovery — bidirectional lint/PII severity remaps (overridden findings
-  are marked `overridden: true`; **diff severities are never overridable**),
-  extra PII name patterns, `audit.path`.
+  discovery (cwd walk-up, stops at the first `.git`/`pyproject.toml`
+  directory) — `severity_overrides` remaps lint/PII severities
+  bidirectionally (overridden findings are marked `overridden: true`;
+  **diff severities are never overridable**), `pii_patterns` adds custom
+  regexes, `audit: <path>` enables the chained log (confined to the
+  config directory).
 - `--audit <path>` — append hash-chained, tamper-evident audit records
   (mode 0600, opt-in).
 - `pii --write` — the only mutating flag; writes are atomic

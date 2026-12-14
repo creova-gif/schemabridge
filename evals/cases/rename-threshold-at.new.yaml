@@ -1,0 +1,10 @@
+name: eval-contract
+version: 1.0.0
+dataset: eval_ds
+owner: evals@schemabridge.dev
+format: sql
+columns:
+  - name: billing_addr
+    type: VARCHAR(40)
+    required: false
+    description: col billing_addr

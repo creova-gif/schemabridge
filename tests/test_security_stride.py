@@ -148,14 +148,14 @@ def test_redos_guard_fast(tmp_path):
 
 def test_config_audit_path_escape_rejected(tmp_path):
     cfg = tmp_path / ".schemabridge.yaml"
-    cfg.write_text("audit:\n  path: ../../../tmp/evil-audit.jsonl\n")
+    cfg.write_text("audit: ../../../tmp/evil-audit.jsonl\n")
     with pytest.raises(UsageError):
         config.resolve_config(str(cfg))
 
 
 def test_config_abs_path_escape_rejected(tmp_path):
     cfg = tmp_path / ".schemabridge.yaml"
-    cfg.write_text("audit:\n  path: /etc/evil-audit.jsonl\n")
+    cfg.write_text("audit: /etc/evil-audit.jsonl\n")
     with pytest.raises(UsageError):
         config.resolve_config(str(cfg))
 
@@ -177,5 +177,12 @@ def test_pii_write_touches_only_target(tmp_path):
 def test_unknown_config_key_is_usage_error(tmp_path):
     cfg = tmp_path / ".schemabridge.yaml"
     cfg.write_text("severity:\n  unknown-type: debug\n")
+    with pytest.raises(UsageError):
+        config.resolve_config(str(cfg))
+
+
+def test_unknown_severity_value_rejected(tmp_path):
+    cfg = tmp_path / ".schemabridge.yaml"
+    cfg.write_text("severity_overrides:\n  unknown-type: debug\n")
     with pytest.raises(UsageError):
         config.resolve_config(str(cfg))

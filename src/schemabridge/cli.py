@@ -27,7 +27,7 @@ import typer
 
 from . import _ee, audit, config as config_mod, contract_io, diff as diff_mod
 from . import lint as lint_mod, pii as pii_mod, report as report_mod
-from .models import DiffReport, Finding, TypeSystem, Verdict
+from .models import DiffReport, Finding, LintSeverity, TypeSystem, Verdict
 
 app = typer.Typer(add_completion=False, no_args_is_help=True,
                   help="Lint YAML data contracts and diff schema evolutions.")
@@ -62,8 +62,8 @@ def _ts(enabled: bool) -> Optional[str]:
     return datetime.now(timezone.utc).isoformat() if enabled else None
 
 
-def _cfg(explicit: Optional[str], anchor: Optional[str]) -> Optional[config_mod.Config]:
-    return config_mod.resolve_config(explicit, anchor)
+def _cfg(explicit: Optional[str]) -> Optional[config_mod.Config]:
+    return config_mod.resolve_config(explicit)
 
 
 def _load(path: str) -> tuple:
@@ -172,11 +172,11 @@ def lint(path: str = typer.Argument(...),
         raise SystemExit(rc)
     contract, _marks, _doc = _load(path)
     try:
-        cfg = _cfg(cfg_path, path)
+        cfg = _cfg(cfg_path)
     except contract_io.UsageError as e:
         print(f"schemabridge: {e}", file=sys.stderr)
         raise SystemExit(3)
-    findings = lint_mod.lint_contract(contract, cfg.rules if cfg else None)
+    findings = lint_mod.lint_contract(contract, cfg.severity_overrides if cfg else None)
     if out == "json":
         print(report_mod.lint_json(findings, path))
     elif out == "sarif":
@@ -186,7 +186,7 @@ def lint(path: str = typer.Argument(...),
     errs = lint_mod.has_errors(findings)
     warns = bool(findings) and not errs
     code = 2 if errs or (strict and warns) else (1 if warns else 0)
-    rc = _audit_write(audit_path or (cfg.audit.path if cfg and cfg.audit else None),
+    rc = _audit_write(audit_path or (cfg.audit if cfg and cfg.audit else None),
                       "lint", {"file": path, "findings": len(findings), "exit": code},
                       _ts(timestamps))
     raise SystemExit(rc or code)
@@ -208,11 +208,11 @@ def pii(path: str = typer.Argument(...),
         raise SystemExit(rc)
     contract, _marks, doc = _load(path)
     try:
-        cfg = _cfg(cfg_path, path)
+        cfg = _cfg(cfg_path)
     except contract_io.UsageError as e:
         print(f"schemabridge: {e}", file=sys.stderr)
         raise SystemExit(3)
-    tags = pii_mod.detect(contract, cfg.pii.patterns if cfg else None)
+    tags = pii_mod.detect(contract, cfg.pii_patterns if cfg else None)
     written = 0
     if write:
         written = pii_mod.apply_tags(doc, tags)
@@ -230,7 +230,7 @@ def pii(path: str = typer.Argument(...),
             txt += f"\n  tagged {written} column(s) in {path}"
         print(txt)
     code = 2 if fail_on_pii and tags else 0
-    rc = _audit_write(audit_path or (cfg.audit.path if cfg and cfg.audit else None),
+    rc = _audit_write(audit_path or (cfg.audit if cfg and cfg.audit else None),
                       "pii", {"file": path, "tags": len(tags), "written": written, "exit": code},
                       _ts(timestamps))
     raise SystemExit(rc or code)
@@ -266,11 +266,11 @@ def diff(old: str = typer.Argument(...), new: str = typer.Argument(...),
     _emit_diff(rep, out, new)
     code = _verdict_exit(rep, strict)
     try:
-        cfg = _cfg(cfg_path, new)
+        cfg = _cfg(cfg_path)
     except contract_io.UsageError as e:
         print(f"schemabridge: {e}", file=sys.stderr)
         raise SystemExit(3)
-    rc = _audit_write(audit_path or (cfg.audit.path if cfg and cfg.audit else None),
+    rc = _audit_write(audit_path or (cfg.audit if cfg and cfg.audit else None),
                       "diff", {"old": old, "new": new, "verdict": rep.verdict.value, "exit": code},
                       _ts(timestamps))
     raise SystemExit(rc or code)
@@ -293,13 +293,13 @@ def check(path: str = typer.Argument(...),
         raise SystemExit(rc)
     contract, _marks, doc = _load(path)
     try:
-        cfg = _cfg(cfg_path, path)
+        cfg = _cfg(cfg_path)
     except contract_io.UsageError as e:
         print(f"schemabridge: {e}", file=sys.stderr)
         raise SystemExit(3)
-    overrides = cfg.rules if cfg else None
+    overrides = cfg.severity_overrides if cfg else None
     lints = lint_mod.lint_contract(contract, overrides)
-    tags = pii_mod.detect(contract, cfg.pii.patterns if cfg else None)
+    tags = pii_mod.detect(contract, cfg.pii_patterns if cfg else None)
     rep: Optional[DiffReport] = None
     if baseline:
         old_c, _m, _d = _load(baseline)
@@ -349,13 +349,16 @@ def check(path: str = typer.Argument(...),
     lint_errs = lint_mod.has_errors(lints)
     lint_warns = bool(lints) and not lint_errs
     pii_flag = bool(tags)
+    # severity_overrides may escalate PII findings to error (plan: overrides
+    # remap lint-rule AND PII-pattern severities bidirectionally)
+    pii_overridden_error = bool(overrides) and overrides.get("pii") == LintSeverity.ERROR
     breaking = (rep is not None and rep.verdict == Verdict.BREAKING) or lint_errs \
-        or (fail_on_pii and pii_flag)
+        or (pii_flag and (fail_on_pii or pii_overridden_error))
     warning = lint_warns or pii_flag or (rep is not None and rep.verdict == Verdict.WARNING)
     code = 2 if breaking else (1 if warning else 0)
     if strict and code == 1:
         code = 2
-    rc = _audit_write(audit_path or (cfg.audit.path if cfg and cfg.audit else None),
+    rc = _audit_write(audit_path or (cfg.audit if cfg and cfg.audit else None),
                       "check", {"file": path, "baseline": baseline,
                                 "verdict": rep.verdict.value if rep else None, "exit": code},
                       _ts(timestamps))

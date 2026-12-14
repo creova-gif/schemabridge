@@ -65,8 +65,11 @@ def summarize(results: list[CaseResult]) -> dict:
     lats = sorted(r.latency_ms for r in results)
     n = len(results)
     return {
+        "schema_version": "scorecard.v0",
+        "org": "schemabridge-dev",
         "environment_tier": ENVIRONMENT_TIER,
         "tool": "schemabridge",
+        "tool_version": "0.1.0",
         "benchmark": "diff-verdict-corpus",
         "total_cases": n,
         "correct": sum(r.ok for r in results),

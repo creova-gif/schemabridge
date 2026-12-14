@@ -24,7 +24,8 @@ classification table). They encode the pinned semantics:
   child cascade).
 - **pii** — flag add (WARNING) and removal (BREAKING).
 - **rename** — `rename-v1` Jaro-Winkler ≥ 0.8 produces a WARNING candidate
-  while the underlying remove+add findings stand.
+  while the underlying remove+add findings stand; the `rename-threshold-*`
+  trio pins the 0.8 boundary at 0.796 (no), 0.800 (yes), 0.806 (yes).
 
 ## Update policy
 
