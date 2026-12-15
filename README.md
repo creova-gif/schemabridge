@@ -3,7 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/schemabridge"><img alt="Python ≥3.12" src="https://img.shields.io/badge/python-%E2%89%A53.12-4F46E5"></a>
+  <a href="https://github.com/creova-gif/schemabridge/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/creova-gif/schemabridge/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Python ≥3.12" src="https://img.shields.io/badge/python-%E2%89%A53.12-4F46E5">
   <a href="LICENSE"><img alt="Apache-2.0 core" src="https://img.shields.io/badge/license-Apache--2.0%20core-4F46E5"></a>
   <img alt="122 tests" src="https://img.shields.io/badge/tests-122%20passing-4F46E5">
   <img alt="eval corpus 28/28" src="https://img.shields.io/badge/eval%20corpus-28%2F28-4F46E5">
