@@ -1,8 +1,18 @@
-# SchemaBridge
+<p align="center">
+  <img src="docs/assets/banner.png" alt="schemabridge — every field has a contract." width="1280">
+</p>
 
-Deterministic data-contract CI gate: lint YAML data contracts, detect
-breaking SQL/Parquet/JSON schema evolutions, and tag PII columns before
-ingestion — locally, in seconds, with machine-readable exit codes.
+<p align="center">
+  <a href="https://pypi.org/project/schemabridge"><img alt="Python ≥3.12" src="https://img.shields.io/badge/python-%E2%89%A53.12-4F46E5"></a>
+  <a href="LICENSE"><img alt="Apache-2.0 core" src="https://img.shields.io/badge/license-Apache--2.0%20core-4F46E5"></a>
+  <img alt="122 tests" src="https://img.shields.io/badge/tests-122%20passing-4F46E5">
+  <img alt="eval corpus 28/28" src="https://img.shields.io/badge/eval%20corpus-28%2F28-4F46E5">
+</p>
+
+**schemabridge** is a deterministic data-contract CI gate: lint YAML data
+contracts, detect breaking SQL/Parquet/JSON schema evolutions, and tag PII
+columns before ingestion — locally, in seconds, with machine-readable exit
+codes. A field either maps or the contract fails; it never silently drops.
 
 ## Quickstart (<2 min)
 
@@ -98,6 +108,10 @@ on soft hooks, exit 3 on explicit `schemabridge ee` calls. CI proves it:
 ```bash
 pip install -e ".[dev]"
 pytest                                   # full suite
-rm -rf ../ee-bak 2>/dev/null; mv ee /tmp/ee && pytest && mv /tmp/ee ee  # ee-absent
+mv ee /tmp/ee && pytest && mv /tmp/ee ee  # ee-absent layout (same as CI)
 python benchmarks/run_benchmarks.py      # corpus benchmark -> benchmarks/results/latest.json
 ```
+
+---
+
+<p align="center"><sub>Read, mapped, checked, shipped. — the gate does the talking.</sub></p>

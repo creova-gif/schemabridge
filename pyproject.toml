@@ -6,6 +6,21 @@ build-backend = "setuptools.build_meta"
 name = "schemabridge"
 version = "0.1.0"
 description = "Lint YAML data contracts, detect breaking schema evolutions, tag PII columns — deterministic CI gate"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "CREOVA" }]
+keywords = ["schema", "data-contract", "diff", "ci", "lint", "pii"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
 requires-python = ">=3.12"
 dependencies = [
     "pydantic>=2.0",
