@@ -1,5 +1,5 @@
-> **Field survey** — an exploration, not a shipping product.
-> The instruments that came out of this practice: [`keelway-verify`](https://github.com/creova-gif/keelway/tree/main/pkgs/keelway-evidence) · [`attestline`](https://github.com/creova-gif/attestline)
+> **Open core** — Apache-2.0 core, enterprise governance in `ee/`. Working software, no release published yet.
+> From the same practice as the instruments: [`keelway-verify`](https://github.com/creova-gif/keelway/tree/main/pkgs/keelway-evidence) · [`attestline`](https://github.com/creova-gif/attestline)
 
 <p align="center">
   <img src="docs/assets/banner.png" alt="schemabridge — every field has a contract." width="1280">
