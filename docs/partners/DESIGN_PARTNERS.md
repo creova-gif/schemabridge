@@ -22,7 +22,7 @@ This doc is the recruitment + onboarding contract.
 ## Onboarding (10 minutes)
 
 ```bash
-pip install schemabridge
+pip install "git+https://github.com/creova-gif/schemabridge"
 schemabridge init contract.yaml --dialect <your-format>
 # edit to match your real schema
 schemabridge check contract.yaml --baseline previous.yaml
@@ -31,7 +31,7 @@ schemabridge check contract.yaml --baseline previous.yaml
 Then wire into CI — `action.yml` in this repo wraps the same call:
 
 ```yaml
-- uses: creova-gif/schemabridge@v1
+- uses: creova-gif/schemabridge@main
   with:
     contract: contracts/orders.yaml
     baseline: contracts/orders.prev.yaml
