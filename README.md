@@ -21,7 +21,7 @@ codes. A field either maps or the contract fails; it never silently drops.
 ## Quickstart (<2 min)
 
 ```bash
-pip install schemabridge          # or: pip install -e . in this repo
+pip install "git+https://github.com/creova-gif/schemabridge"  # or: pip install -e . in this repo
 schemabridge init contract.yaml   # writes a valid skeleton
 schemabridge check contract.yaml  # lint + PII scan in one gate
 ```
